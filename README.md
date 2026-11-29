@@ -2,7 +2,9 @@
 
 A single-page tool for planning a class as a sequence of timed activities and then running that plan live in the classroom with a built-in lesson timer.
 
-Everything lives in one file, [`index.html`](index.html). There is no build step, no back end and no account: plans are saved in your browser and can be exported as files.
+The app is one file, [`index.html`](index.html). There is no build step, no back end and no account: plans are saved in your browser and can be exported as files.
+
+**New to the app? Start with the [video tutorial and step-by-step guide](tutorial.html)** (`tutorial.html`). It has a 2½-minute narrated walkthrough, then a guide that covers planning several classes a week and moving from week to week. In the app, the **Tutorial** button in the toolbar opens it in a new tab.
 
 ---
 
@@ -10,13 +12,14 @@ Everything lives in one file, [`index.html`](index.html). There is no build step
 
 - [Lesson Plan Builder](#lesson-plan-builder)
   - [Contents](#contents)
-  - [Running the app](#running-the-app)
+  - [Tutorial](#tutorial)
   - [Quick start](#quick-start)
   - [Starting a new plan](#starting-a-new-plan)
   - [Planning a lesson](#planning-a-lesson)
     - [1. Fill in the header](#1-fill-in-the-header)
     - [2. Build the activity list](#2-build-the-activity-list)
     - [3. Check the time budget](#3-check-the-time-budget)
+  - [Planning several classes and weeks](#planning-several-classes-and-weeks)
   - [Running the lesson with the timer](#running-the-lesson-with-the-timer)
     - [Alerts](#alerts)
     - [Teach mode](#teach-mode)
@@ -24,30 +27,26 @@ Everything lives in one file, [`index.html`](index.html). There is no build step
   - [Activity library](#activity-library)
   - [Tips for teaching with it](#tips-for-teaching-with-it)
   - [Customising the app](#customising-the-app)
+  - [Project files](#project-files)
   - [Troubleshooting](#troubleshooting)
 
 ---
 
-## Running the app
+## Tutorial
 
-**Simplest:** double-click `index.html` to open it in a browser.
+Open [`tutorial.html`](tutorial.html) in a browser, or click **Tutorial** in the app's toolbar. It has:
 
-**With a local server (recommended).** Some browser features, such as desktop notifications, work more reliably over `http://localhost`:
+- a narrated video walkthrough of planning and teaching a two-hour class, with captions and a transcript
+- a step-by-step guide with screenshots, from filling in the header to running the timer
+- worked examples of planning two classes in the same week and moving on to the next week
 
-```sh
-cd lesson_plan_app
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>. Press `Ctrl+C` in the terminal to stop the server.
-
-The page loads Tailwind CSS and Google Fonts from the internet, so it needs a connection to display properly.
+The video and screenshots are in the [`tutorial/`](tutorial/) folder. Keep that folder next to `tutorial.html` so the page can find them.
 
 ---
 
 ## Quick start
 
-1. Open the app. It starts with a blank plan.
+1. Double-click `index.html` to open it in your browser. It starts with a blank plan. It needs an internet connection to load its fonts and styling.
 2. Fill in the header: week, class, module code, session title, class length and start time.
 3. Write the learning outcomes.
 4. Add activities with **+ Add activity**, and set each one's task, resources and duration.
@@ -59,7 +58,7 @@ The page loads Tailwind CSS and Google Fonts from the internet, so it needs a co
 
 ## Starting a new plan
 
-The app opens with a blank plan: no activities and an empty module code, title and outcomes. The defaults are week 12, class 1, a 2-hour class and a 09:00 start time.
+The app opens with a blank plan: no activities and an empty module code, title and outcomes. The defaults are week 1, class 1, a 2-hour class and a 09:00 start time.
 
 To start another lesson, click **New plan** in the toolbar. After you confirm, it:
 
@@ -80,7 +79,7 @@ Click **Save plan** first if you want to keep the current lesson, because the br
 | **Week** / **Class** | Week 1–52 and class 1–5. These appear in the title and in exported file names. |
 | **Module code** | For example `DES101`. Shown in upper case. |
 | **Session title** | A short name for this class. |
-| **Class length** | 1, 1.5, 2 or 3 hours. Sets the time budget. |
+| **Class length** | 1, 1.5, 2, 3 or 4 hours. Sets the time budget. |
 | **Start time** | Used to work out the clock time for every activity. |
 | **Learning outcomes** | What students should be able to do by the end of the class. |
 
@@ -105,6 +104,37 @@ The **Time planned** bar compares the total of all durations with the class leng
 - **Red:** over-planned ("*n* min over")
 
 Changes save automatically in your browser as you work.
+
+---
+
+## Planning several classes and weeks
+
+Each class has its own plan, saved as its own file. The browser only holds the plan on screen, so save each class with **Save plan** before you move to the next one. The file name comes from the module code, week and class, so files for different classes never overwrite each other.
+
+**Two classes in the same week**, for example two 2-hour classes in week 1:
+
+1. Plan week 1, class 1 and click **Save plan** → `DES101-week1-class1.json`.
+2. Click **New plan**. The week, class number, class length and start time are kept. Everything else is cleared.
+3. Change **Class** to 2, type the module code and title again, and adjust the start time.
+4. Build the plan and click **Save plan** → `DES101-week1-class2.json`.
+
+If the second class is similar to the first, skip **New plan**: once class 1 is saved, change **Class** to 2, edit what's different and save again.
+
+**The next week:** either click **New plan** and set **Week** to 2 and **Class** to 1, or click **Open plan**, choose last week's file, change **Week** to 2, edit and save. Last week's file isn't changed.
+
+Weeks go from 1 to 52, with up to five classes per week. Keep each module's files in one folder. The names sort into teaching order:
+
+```text
+DES101/
+  DES101-week1-class1.json
+  DES101-week1-class2.json
+  DES101-week2-class1.json
+  DES101-week2-class2.json
+```
+
+On the day, open the file for that class with **Open plan**, then start the timer. Press **■ Stop** at the end of each class, before you open the next plan.
+
+The [tutorial](tutorial.html#classes) walks through this with screenshots.
 
 ---
 
@@ -161,10 +191,11 @@ Keyboard shortcuts in teach mode (these also work with most presentation clicker
 | Toolbar option | Produces | Use it to |
 | --- | --- | --- |
 | **New plan** | A blank plan that keeps the week, class, length and start time | Start the next lesson. See [Starting a new plan](#starting-a-new-plan). |
-| **Save plan** | A `.json` file, for example `DES101-week12-class1.json` (`module-week12-class1.json` if the module code is blank) | Keep a copy of a plan, back it up or move it to another computer. |
+| **Save plan** | A `.json` file, for example `DES101-week1-class1.json` (`module-week1-class1.json` if the module code is blank) | Keep a copy of a plan, back it up or move it to another computer. Save each class to its own file. |
 | **Open plan** | Loads a saved `.json` file | Reopen a plan you saved earlier. It replaces the plan currently on screen. |
 | **Download HTML ▸ Editable page** | A full copy of the tool with this plan built in | Share a working, editable plan with a colleague. Each copy keeps its own saved state in the browser. |
 | **Download HTML ▸ Static plan (read-only)** | A plain HTML table with no scripts | Embed the plan in a website or VLE (for example Moodle or Blackboard). |
+| **Tutorial** | Opens [`tutorial.html`](tutorial.html) in a new tab | Watch the video walkthrough and read the step-by-step guide. |
 | **Print / PDF** | A clean printout with toolbars and buttons removed | Print a paper copy, or choose *Save as PDF* in the print dialog. |
 | **◐** | Switches between light and dark mode | Choose the theme you prefer. |
 
@@ -184,7 +215,7 @@ Activities are grouped into colour-coded **chunks**, which helps you structure a
 | **Check** | Amber | Check for understanding (5), Feedback & Discussion (10), Share (10) |
 | **Break** | Rose | Break (10) |
 | **Close** | Violet | Recap (5), Summary (10), Next steps (5), Directed Learning (5) |
-| **Other** | Light grey | Custom activity (10) |
+| **Other** | Light grey | Custom activity (10), Guest speaker (30) |
 
 Activities don't come with resources. Choose them yourself from these built-in options: Figma, GitHub, GitHub Desktop, Graph paper, Miro, Mobile phone, Notes, OBS Studio, Pen & Paper, Quiz, Slides, SOL, Sticky notes, UX Lab, UX Lab computer, UX Lab webcams. Use **Other…** for anything else.
 
@@ -197,7 +228,7 @@ Activities don't come with resources. Choose them yourself from these built-in o
 - **Plan to the minute, then leave slack.** Aim for the budget bar to be green, but keep one flexible activity (such as Independent task) near the end that you can shorten if you're behind.
 - **Watch the drift, not just the countdown.** If you're "5 min behind", trim a later activity rather than rushing the current one.
 - **Write outcomes first.** Then check that every activity supports at least one of them.
-- **Reuse plans.** A saved plan works as your own template. Save each week as a `.json` file, then open last year's file, change the week number and adjust.
+- **Reuse plans.** A saved plan works as your own template. Save each class as a `.json` file, then open last year's file, change the week number and adjust.
 
 ---
 
@@ -216,12 +247,24 @@ The class length options (`#sessionLength`) and the warning times (`#optWarn`) a
 
 ---
 
+## Project files
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The app. Everything it needs is in this one file. |
+| `tutorial.html` | The video tutorial and step-by-step guide. |
+| `tutorial/lesson-plan-builder-promo.mp4` | The narrated walkthrough video, with captions burned in. |
+| `tutorial/lesson-plan-builder-promo.srt` | Captions as a separate file, for uploading the video to YouTube, Panopto or a VLE. |
+| `tutorial/poster.jpg`, `tutorial/img/` | The video's poster image and the guide's screenshots. |
+
+---
+
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
 | The page looks unstyled | Check your internet connection. Tailwind loads from a CDN. |
 | No chime | Click anywhere on the page first (browsers block sound until you interact), make sure **Chime** is ticked, and check the system volume. |
-| Notifications don't appear | Allow notifications for the site in the browser's settings and check your OS "Do Not Disturb" or Focus mode. Serve the page over `localhost` instead of opening the file directly. |
+| Notifications don't appear | Allow notifications for the site in the browser's settings and check your OS "Do Not Disturb" or Focus mode. |
 | "That file does not look like a saved lesson plan" | Only `.json` files created with **Save plan** can be opened. |
-| My plan disappeared | It's stored per browser and per address. Opening the file directly and opening it from `localhost` count as different sites. Reopen it the way you used before, or load your saved `.json`. |
+| My plan disappeared | It's stored in the browser you used. In a different browser or on another computer the app starts empty. Open it in the same browser as before, or load your saved `.json` with **Open plan**. |

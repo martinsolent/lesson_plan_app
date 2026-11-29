@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial | Lesson Plan Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (window.tailwind) tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: { fontFamily: {
+      sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+    } } }
+  };
+  // Use the same light/dark choice as the app.
+  try {
+    const t = localStorage.getItem('lessonPlanBuilder.v1.theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  section[id], h3[id] { scroll-margin-top: 5rem; }
+  kbd { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8em; padding: .1rem .4rem; border-radius: .35rem;
+        border: 1px solid #cbd5e1; border-bottom-width: 2px; background: #fff; color: #0f172a; white-space: nowrap; }
+  .dark kbd { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  .steps > li { counter-increment: step; position: relative; padding-left: 2.75rem; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; width: 1.9rem; height: 1.9rem; border-radius: 9999px;
+        display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .875rem; background: #e0f2fe; color: #0369a1; }
+  .dark .steps > li::before { background: #0c4a6e; color: #bae6fd; }
+  .steps { counter-reset: step; }
+  figure img { display: block; width: 100%; height: auto; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(90deg); }
+  @media print { .no-print { display: none !important; } video { display: none; } }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased">
+
+<!-- Top bar -->
+<div class="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur">
+  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-2">
+    <span class="text-sm font-semibold tracking-wide uppercase text-slate-500 dark:text-slate-400 mr-auto">Lesson Plan Builder · Tutorial</span>
+    <a href="#guide" class="hidden sm:inline-block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Step-by-step guide</a>
+    <a href="index.html" class="rounded-lg bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 text-sm font-medium">Open the app</a>
+    <button id="themeBtn" aria-label="Toggle dark mode" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">◐</button>
+  </div>
+</div>
+
+<main class="max-w-4xl mx-auto px-4 pb-20">
+
+  <!-- Intro and video -->
+  <header class="pt-10 sm:pt-14 pb-6 text-center">
+    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-sky-700 dark:text-sky-400">Plan a class. Then teach it to the clock.</h1>
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Watch the two-and-a-half-minute walkthrough, then use the guide below when you sit down to plan your own classes.</p>
+  </header>
+
+  <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-black">
+    <video controls preload="metadata" playsinline poster="tutorial/poster.jpg" class="w-full aspect-video block">
+      <source src="tutorial/lesson-plan-builder-promo.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="tutorial/lesson-plan-builder-promo.mp4">Download it instead</a>.
+    </video>
+  </div>
+  <details class="mt-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 text-sm">
+    <summary class="flex items-center gap-2 font-medium"><span class="chev transition-transform">▸</span> Read the transcript</summary>
+    <div class="mt-3 space-y-3 text-slate-600 dark:text-slate-400 leading-relaxed">
+      <p>Planning a class usually means a document, a spreadsheet and a lot of mental arithmetic. Lesson Plan Builder puts all of it on one page. Here's how a tutor might plan and teach a two-hour session with it.</p>
+      <p>Every new plan starts at week one, class one. Change them to match where you are in the module. Add the module code and a session title. Choose how long the class runs, anywhere from one hour up to four, and set the start time. Write the learning outcomes first, so every activity has something to aim at.</p>
+      <p>Then build the class from a library of activities, grouped into colour-coded chunks: opening, input, practice, check, break and close. Each activity comes with suggested wording and a typical length. The timings column works out the clock time for every row as you go. There's a guest speaker slot too, for visiting talks. Edit the wording to say who's coming.</p>
+      <p>The bar at the top keeps count. Blue means there's still time to fill. Plan too much and it turns red, and tells you how far over you are. Trim an activity and it goes green. Exactly two hours. Add the resources each activity needs, like slides or Figma, and use the arrows to put rows in a different order.</p>
+      <p>When the class begins, press Start lesson. The timer counts down the current activity and shows what's coming next. You decide when to move on. It records how long each activity really took, and tells you if you're ahead or behind. If students need longer, give them five more minutes. As time runs low the timer turns amber, then red if you go over.</p>
+      <p>Teach mode puts the countdown and the task up on the projector, big enough to read from the back of the room. The arrow keys move you on, so a presentation clicker works too.</p>
+      <p>Your plan saves in the browser as you work. Save it as a file to reuse next year, or download a copy to share with a colleague. There's a plain read-only version for Moodle or Blackboard, and you can print it or save it as a PDF. And if you prefer, there's a dark mode.</p>
+      <p>It's a single file with no account to set up. Open it in your browser and plan your next class.</p>
+    </div>
+  </details>
+
+  <!-- Contents -->
+  <nav id="guide" aria-label="Guide contents" class="mt-14 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+    <h2 class="text-2xl font-semibold">Step-by-step guide</h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Steps 1 to 6 plan a single class. Steps 7 and 8 cover a whole module, with several classes a week. Steps 9 to 11 are for the day you teach.</p>
+    <ol class="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm list-decimal list-inside marker:text-slate-400">
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#open">Open the app</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#header">Fill in the class details</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#outcomes">Write the learning outcomes</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#activities">Add activities</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#budget">Check the time planned</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#save">Save the plan</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline font-semibold" href="#classes">Plan more classes in the same week</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline font-semibold" href="#weeks">Move on to the next week</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#timer">Run the lesson with the timer</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#teach">Use teach mode on a projector</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#share">Share, print and embed</a></li>
+      <li><a class="text-sky-700 dark:text-sky-400 hover:underline" href="#help">If something goes wrong</a></li>
+    </ol>
+  </nav>
+
+  <div class="mt-12 space-y-16 leading-relaxed">
+
+    <!-- 1 -->
+    <section id="open">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 1</p>
+      <h2 class="text-2xl font-semibold mt-1">Open the app</h2>
+      <p class="mt-3">Double-click <code class="font-mono text-sm">index.html</code> to open it in your browser, or use the <a href="index.html" class="text-sky-700 dark:text-sky-400 underline">Open the app</a> button at the top of this page. There's nothing to install and no account to create. It does need an internet connection to load its fonts and styling.</p>
+      <p class="mt-3">The buttons along the top are where you save, open, share and print plans. The <span class="ui">Tutorial</span> button brings you back to this page in a new tab, so your plan stays open.</p>
+      <figure class="mt-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/toolbar.png" alt="The app toolbar: New plan, Save plan, Open plan, Download HTML, Tutorial, Print / PDF and the dark mode toggle." loading="lazy">
+      </figure>
+      <div class="mt-5 rounded-xl border-l-4 border-amber-400 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm">
+        <p><strong>Your work is saved in this browser, one plan at a time.</strong> Changes save automatically, but only in the browser and computer you're using, and only for the plan on screen. To keep a plan, save it as a file (step 6). That's also how you keep several classes on the go (steps 7 and 8).</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section id="header">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 2</p>
+      <h2 class="text-2xl font-semibold mt-1">Fill in the class details</h2>
+      <figure class="mt-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/header.png" alt="The plan header showing Week 1, Class 1, module code DES101, session title Intro to wireframing, a 2-hour class and a 10:00 start time." loading="lazy">
+      </figure>
+      <ol class="steps mt-6 space-y-4">
+        <li><span class="ui">Week</span> and <span class="ui">Class</span> start at 1 and 1. Change them to match where this class sits in your module. You can choose weeks 1 to 52 and up to five classes in a week. Both appear in the plan's title and in the name of the file when you save it.</li>
+        <li>Type the <span class="ui">module code</span>, for example <span class="font-mono text-sm">DES101</span>. It's shown in capitals.</li>
+        <li>Give the class a short <span class="ui">session title</span>.</li>
+        <li>Choose the <span class="ui">class length</span>: 1, 1.5, 2, 3 or 4 hours. This is the amount of time you'll be planning to fill.</li>
+        <li>Set the <span class="ui">start time</span>. Every activity's clock time is worked out from it.</li>
+      </ol>
+    </section>
+
+    <!-- 3 -->
+    <section id="outcomes">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 3</p>
+      <h2 class="text-2xl font-semibold mt-1">Write the learning outcomes</h2>
+      <p class="mt-3">Fill in <span class="ui">Learning outcomes for this class</span> before you add any activities: what students should be able to do by the end. When you build the class in the next step, check that each activity helps with at least one of them.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="activities">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 4</p>
+      <h2 class="text-2xl font-semibold mt-1">Add activities</h2>
+      <p class="mt-3">Each row of the table is one activity. New plans start with an empty table.</p>
+      <ol class="steps mt-6 space-y-4">
+        <li>Below the table, pick an activity type from the dropdown and click <span class="ui">+ Add activity</span>. It goes at the end of the list with suggested wording and a typical length.</li>
+        <li>Edit the <span class="ui">task</span> text to say what students will actually do. For a guest speaker, say who's coming and what they'll cover.</li>
+        <li>Add <span class="ui">resources</span> from the dropdown in each row. They appear as tags you can remove with <span class="ui">×</span>. Choose <span class="ui">Other…</span> to type in something that isn't on the list.</li>
+        <li>Set the <span class="ui">duration</span>, from 5 to 90 minutes.</li>
+        <li>Use the buttons at the end of a row to move it up <span class="ui">↑</span> or down <span class="ui">↓</span>, duplicate it <span class="ui">⧉</span> or delete it <span class="ui">✕</span>.</li>
+      </ol>
+      <figure class="mt-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/rows.png" alt="The first four activity rows: Welcome 10:00 to 10:05, Recap with a Quiz resource, Mini-Lecture with Slides, and Demo with Figma." loading="lazy">
+        <figcaption class="px-4 py-2 text-xs text-slate-500 border-t border-slate-200 bg-slate-50">The timings column fills itself in. The coloured bar shows which chunk each activity belongs to.</figcaption>
+      </figure>
+      <figure class="mt-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/addbar.png" alt="The Add activity dropdown and button below the table." loading="lazy">
+      </figure>
+      <h3 class="mt-8 text-lg font-semibold">The activity library</h3>
+      <p class="mt-2">Activities are grouped into colour-coded chunks, so you can see the shape of the class at a glance. A good rhythm is a short input, then some practice, then a check, and repeat.</p>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-100 dark:bg-slate-800/70 text-left">
+            <tr><th class="px-4 py-2.5 font-semibold">Chunk</th><th class="px-4 py-2.5 font-semibold">Activities (suggested minutes)</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-400"></span>Opening</span></td><td class="px-4 py-2.5">Welcome (5), Starter (10), Set-up (5), Recap (10)</td></tr>
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-500"></span>Input</span></td><td class="px-4 py-2.5">Mini-Lecture (15), Demo (10), Example (10)</td></tr>
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span>Practice</span></td><td class="px-4 py-2.5">Guided practice (15), Independent task (20), Pair/group activity (20)</td></tr>
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span>Check</span></td><td class="px-4 py-2.5">Check for understanding (5), Feedback &amp; Discussion (10), Share (10)</td></tr>
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-400"></span>Break</span></td><td class="px-4 py-2.5">Break (10)</td></tr>
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-violet-500"></span>Close</span></td><td class="px-4 py-2.5">Recap (5), Summary (10), Next steps (5), Directed Learning (5)</td></tr>
+            <tr><td class="px-4 py-2.5"><span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-300"></span>Other</span></td><td class="px-4 py-2.5">Custom activity (10), Guest speaker (30)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">If you change a row's activity type, it fills in the new type's wording and length, but only where you haven't already changed them.</p>
+    </section>
+
+    <!-- 5 -->
+    <section id="budget">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 5</p>
+      <h2 class="text-2xl font-semibold mt-1">Check the time planned</h2>
+      <p class="mt-3">The <span class="ui">Time planned</span> bar adds up every activity and compares the total with the class length.</p>
+      <ul class="mt-3 space-y-1.5 list-disc pl-5">
+        <li><strong class="text-sky-700 dark:text-sky-400">Blue</strong>: you still have time to fill ("5 min left").</li>
+        <li><strong class="text-emerald-700 dark:text-emerald-400">Green</strong>: the plan fits the class exactly ("on time ✓").</li>
+        <li><strong class="text-rose-700 dark:text-rose-400">Red</strong>: you've planned too much ("10 min over"). Shorten or remove something.</li>
+      </ul>
+      <figure class="mt-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/budget.png" alt="The Time planned bar in green showing 120 of 120 minutes, on time, above the learning outcomes." loading="lazy">
+      </figure>
+    </section>
+
+    <!-- 6 -->
+    <section id="save">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 6</p>
+      <h2 class="text-2xl font-semibold mt-1">Save the plan</h2>
+      <p class="mt-3">Click <span class="ui">Save plan</span>. Your browser downloads a small file named after the module, week and class, for example <span class="font-mono text-sm">DES101-week1-class1.json</span>. Move it somewhere safe, such as a folder for the module.</p>
+      <p class="mt-3">To bring a plan back later, click <span class="ui">Open plan</span> and choose the file. It replaces whatever is on screen, so save the current plan first if you want to keep it.</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="classes" class="rounded-2xl border-2 border-sky-200 dark:border-sky-900 bg-white dark:bg-slate-900 p-6 sm:p-8 -mx-2 sm:mx-0">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 7</p>
+      <h2 class="text-2xl font-semibold mt-1">Plan more classes in the same week</h2>
+      <p class="mt-3">Many modules have more than one class a week. Each class gets its own plan and its own file. As an example, say DES101 has two 2-hour classes in week 1: one on Monday at 10:00 and one on Thursday at 14:00.</p>
+
+      <h3 id="class1" class="mt-6 text-lg font-semibold">Class 1</h3>
+      <ol class="steps mt-3 space-y-4">
+        <li>Set <span class="ui">Week</span> to 1 and <span class="ui">Class</span> to 1, choose <span class="ui">2-hour</span>, and set the start time to 10:00.</li>
+        <li>Plan it as in steps 2 to 5.</li>
+        <li>Click <span class="ui">Save plan</span>. You get <span class="font-mono text-sm">DES101-week1-class1.json</span>.</li>
+      </ol>
+
+      <h3 id="class2" class="mt-8 text-lg font-semibold">Class 2</h3>
+      <ol class="steps mt-3 space-y-4">
+        <li>Click <span class="ui">New plan</span> and confirm. The week, class number, class length and start time stay as they were. The module code, title, outcomes and activities are cleared.</li>
+        <li>Change <span class="ui">Class</span> to 2. Leave <span class="ui">Week</span> at 1.</li>
+        <li>Type the module code and a title again, and change the start time to 14:00.</li>
+        <li>Add the activities and check the time planned bar.</li>
+        <li>Click <span class="ui">Save plan</span>. You get <span class="font-mono text-sm">DES101-week1-class2.json</span>, next to the first file.</li>
+      </ol>
+      <figure class="mt-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/class2.png" alt="A new plan set to Week 1, Class 2, module DES101, titled Wireframe critique, 2-hour, starting at 14:00." loading="lazy">
+        <figcaption class="px-4 py-2 text-xs text-slate-500 border-t border-slate-200 bg-slate-50">The second class of week 1, ready for its activities.</figcaption>
+      </figure>
+
+      <div class="mt-6 rounded-xl border-l-4 border-sky-500 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-sm space-y-2">
+        <p><strong>Shortcut when both classes are similar.</strong> Skip <span class="ui">New plan</span>. Once class 1 is saved, change <span class="ui">Class</span> to 2, edit whatever's different, and click <span class="ui">Save plan</span> again. The file name follows the class number, so class 1's file isn't touched.</p>
+        <p><strong>Three or more classes?</strong> Do the same again with class 3, 4 or 5.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="weeks" class="rounded-2xl border-2 border-sky-200 dark:border-sky-900 bg-white dark:bg-slate-900 p-6 sm:p-8 -mx-2 sm:mx-0">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 8</p>
+      <h2 class="text-2xl font-semibold mt-1">Move on to the next week</h2>
+      <p class="mt-3">There are two ways to start the next week's classes.</p>
+
+      <h3 class="mt-6 text-lg font-semibold">Start from a blank plan</h3>
+      <ol class="steps mt-3 space-y-4">
+        <li>Click <span class="ui">New plan</span> and confirm.</li>
+        <li>Set <span class="ui">Week</span> to 2 and <span class="ui">Class</span> back to 1.</li>
+        <li>Plan the class and click <span class="ui">Save plan</span>. You get <span class="font-mono text-sm">DES101-week2-class1.json</span>.</li>
+        <li>For week 2's second class, follow <a href="#class2" class="text-sky-700 dark:text-sky-400 underline">Class 2</a> in step 7.</li>
+      </ol>
+
+      <h3 class="mt-8 text-lg font-semibold">Reuse last week's plan</h3>
+      <p class="mt-2">This is quicker when the classes share a structure, for example a lecture class and a studio class every week.</p>
+      <ol class="steps mt-3 space-y-4">
+        <li>Click <span class="ui">Open plan</span> and choose <span class="font-mono text-sm">DES101-week1-class1.json</span>.</li>
+        <li>Change <span class="ui">Week</span> to 2.</li>
+        <li>Update the title, outcomes and activities.</li>
+        <li>Click <span class="ui">Save plan</span>. It saves as <span class="font-mono text-sm">DES101-week2-class1.json</span>, and the week 1 file stays as it was.</li>
+        <li>Do the same with <span class="font-mono text-sm">DES101-week1-class2.json</span> to make week 2's second class.</li>
+      </ol>
+
+      <h3 class="mt-8 text-lg font-semibold">Keep each module's files together</h3>
+      <p class="mt-2">After a few weeks, a module folder might look like this. The names sort into teaching order, and you can reopen any of them with <span class="ui">Open plan</span>.</p>
+      <pre class="mt-3 rounded-xl bg-slate-900 text-slate-100 text-sm font-mono p-4 overflow-x-auto">DES101/
+  DES101-week1-class1.json   Mon 10:00  Intro to wireframing
+  DES101-week1-class2.json   Thu 14:00  Wireframe critique
+  DES101-week2-class1.json   Mon 10:00  User flows
+  DES101-week2-class2.json   Thu 14:00  Flow testing
+  …</pre>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">If you save the same class twice, your browser may add a number, such as <span class="font-mono">DES101-week2-class1 (1).json</span>. Keep the newest one and delete the other, so you don't open the old version by mistake.</p>
+      <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Saved plans also make next year easier. Open last year's file, check the details, and save it again.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="timer">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 9</p>
+      <h2 class="text-2xl font-semibold mt-1">Run the lesson with the timer</h2>
+      <p class="mt-3">On the day, click <span class="ui">Open plan</span> and choose the file for the class you're teaching. Then, when the class starts, click <span class="ui">▶ Start lesson</span>.</p>
+      <figure class="mt-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white">
+        <img src="tutorial/img/timer.png" alt="The lesson timer counting down 03:48 for Welcome, activity 1 of 10, with Next: Recap, On schedule and Ends about 12:00." loading="lazy">
+      </figure>
+      <p class="mt-4">The timer stays at the top of the page as you scroll. It shows the current activity, what's next, whether you're on schedule, and when the class will finish at this pace. The current row is highlighted in the table.</p>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr><td class="px-4 py-2.5 ui w-32">Next ▶</td><td class="px-4 py-2.5">Move to the next activity. The timer never moves on by itself, so you choose when.</td></tr>
+            <tr><td class="px-4 py-2.5 ui">◀ Back</td><td class="px-4 py-2.5">Go back to the previous activity.</td></tr>
+            <tr><td class="px-4 py-2.5 ui">Pause</td><td class="px-4 py-2.5">Pause or carry on.</td></tr>
+            <tr><td class="px-4 py-2.5 ui">+5 min</td><td class="px-4 py-2.5">Give the current activity five more minutes.</td></tr>
+            <tr><td class="px-4 py-2.5 ui">■ Stop</td><td class="px-4 py-2.5">Clear the timer. Press this at the end of each class, before you open the next plan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4">When an activity is nearly out of time the timer turns amber. If it runs over, it turns red and the overrun counts towards how far behind you are. Use <span class="ui">🔔 Alerts</span> to choose how early the warning comes (1, 2, 3 or 5 minutes) and to switch on a chime or desktop notifications. Press <span class="ui">Test alert</span> before the class to check them.</p>
+      <div class="mt-4 rounded-xl border-l-4 border-sky-500 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-sm">
+        <p>If you're five minutes behind, take the time off a later activity rather than rushing the current one. A flexible task near the end, such as an independent task, makes this easy.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="teach">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 10</p>
+      <h2 class="text-2xl font-semibold mt-1">Use teach mode on a projector</h2>
+      <p class="mt-3">Click <span class="ui">⛶ Teach mode</span> for a full-screen view to put on the projector or a second screen. It shows a large countdown, the task, its resources and what's next. The background turns amber, then red, as time runs out.</p>
+      <figure class="mt-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm">
+        <img src="tutorial/img/teach.png" alt="Teach mode: a full-screen dark view with Welcome and a large 03:48 countdown, the task description and a Next button." loading="lazy">
+      </figure>
+      <p class="mt-4">While teach mode is open you can use these keys. Most presentation clickers send the same keys, so a clicker works too.</p>
+      <ul class="mt-2 space-y-1.5 list-disc pl-5">
+        <li><kbd>→</kbd> or <kbd>Page Down</kbd>: next activity</li>
+        <li><kbd>←</kbd> or <kbd>Page Up</kbd>: previous activity</li>
+        <li><kbd>Space</kbd>: pause or carry on (or start, if the lesson hasn't started)</li>
+        <li><kbd>Esc</kbd>: leave teach mode</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section id="share">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 11</p>
+      <h2 class="text-2xl font-semibold mt-1">Share, print and embed</h2>
+      <figure class="mt-5 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white max-w-xl">
+        <img src="tutorial/img/download.png" alt="The Download HTML menu open, showing Editable page and Static plan (read-only)." loading="lazy">
+      </figure>
+      <ul class="mt-5 space-y-3">
+        <li><span class="ui">Download HTML ▸ Editable page</span> gives you a copy of the whole app with the plan inside it. Send it to a colleague and they can open and edit it. Each copy remembers its own changes.</li>
+        <li><span class="ui">Download HTML ▸ Static plan (read-only)</span> gives you a plain table with no scripts, which you can put in Moodle, Blackboard or a website.</li>
+        <li><span class="ui">Print / PDF</span> prints a clean copy without the buttons. Choose <em>Save as PDF</em> in the print window to make a PDF.</li>
+        <li><span class="ui">◐</span> switches between light and dark mode.</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section id="help">
+      <p class="text-sm font-semibold text-sky-700 dark:text-sky-400">Step 12</p>
+      <h2 class="text-2xl font-semibold mt-1">If something goes wrong</h2>
+      <dl class="mt-4 space-y-4">
+        <div><dt class="font-semibold">My plan has disappeared.</dt><dd class="mt-1 text-slate-600 dark:text-slate-400">Plans are kept per browser and per address. Opening <code class="font-mono text-sm">index.html</code> straight from your files and opening it from a web address count as different places. Go back the way you opened it before, or use <span class="ui">Open plan</span> to load your saved file.</dd></div>
+        <div><dt class="font-semibold">The page looks plain and unstyled.</dt><dd class="mt-1 text-slate-600 dark:text-slate-400">Check your internet connection. The styling loads from the web.</dd></div>
+        <div><dt class="font-semibold">I can't hear the chime.</dt><dd class="mt-1 text-slate-600 dark:text-slate-400">Click anywhere on the page first, because browsers block sound until you do. Make sure <span class="ui">Chime</span> is ticked and your volume is up.</dd></div>
+        <div><dt class="font-semibold">"That file does not look like a saved lesson plan."</dt><dd class="mt-1 text-slate-600 dark:text-slate-400"><span class="ui">Open plan</span> only accepts the <span class="font-mono text-sm">.json</span> files made by <span class="ui">Save plan</span>.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="no-print mt-16 text-center">
+    <a href="index.html" class="inline-block rounded-lg bg-sky-600 hover:bg-sky-700 text-white px-5 py-3 font-medium">Open the app and start planning</a>
+  </div>
+</main>
+
+<script>
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('lessonPlanBuilder.v1.theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+</script>
+</body>
+</html>

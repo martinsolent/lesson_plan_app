@@ -108,6 +108,7 @@
         </button>
       </div>
     </details>
+    <a id="tutorialLink" href="tutorial.html" target="_blank" rel="noopener" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" title="Open the video tutorial and step-by-step guide in a new tab">Tutorial</a>
     <button data-action="print" class="rounded-lg bg-sky-600 hover:bg-sky-700 text-white px-3 py-2 text-sm font-medium">Print / PDF</button>
     <button data-action="theme" aria-label="Toggle dark mode" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">◐</button>
   </div>
@@ -187,6 +188,7 @@
           <option value="90">1.5-hour</option>
           <option value="120">2-hour</option>
           <option value="180">3-hour</option>
+          <option value="240">4-hour</option>
         </select>
         <span>class)</span>
       </div>
@@ -298,7 +300,8 @@
     summary:     { label: 'Summary',                 chunk: 'Close',    colour: 'bg-violet-500',  mins: 10, task: 'Summarise key points and link back to the outcomes.' },
     nextsteps:   { label: 'Next steps',              chunk: 'Close',    colour: 'bg-violet-500',  mins: 5,  task: 'Preview the next session and what students should bring or prepare.' },
     directed:    { label: 'Directed Learning',       chunk: 'Close',    colour: 'bg-violet-500',  mins: 5,  task: 'Set the directed learning task to complete before the next session.' },
-    custom:      { label: 'Custom activity',         chunk: 'Other',    colour: 'bg-slate-300',   mins: 10, task: '' }
+    custom:      { label: 'Custom activity',         chunk: 'Other',    colour: 'bg-slate-300',   mins: 10, task: '' },
+    guest:       { label: 'Guest speaker',           chunk: 'Other',    colour: 'bg-slate-300',   mins: 30, task: 'Guest speaker session, followed by student questions.' }
   };
   // Activity types from earlier versions, mapped onto the current list when an old plan is opened.
   const LEGACY_TYPES = { hook: 'starter', input: 'lecture', quiz: 'check', plenary: 'summary', exit: 'summary', preview: 'nextsteps' };
@@ -324,7 +327,7 @@
   let state = defaultState();
 
   function defaultState() {
-    const s = { week: 12, classNo: 1, moduleCode: '', sessionTitle: '',
+    const s = { week: 1, classNo: 1, moduleCode: '', sessionTitle: '',
       sessionLength: 120, startTime: '09:00', outcomes: '', rows: [] };
     return s;
   }
@@ -504,6 +507,9 @@
     root.querySelectorAll('[data-phase],[data-paused]').forEach(el => { el.removeAttribute('data-phase'); el.removeAttribute('data-paused'); });
     root.querySelector('body').removeAttribute('style');
     root.querySelector('#embeddedPlan')?.remove();
+    // A downloaded copy lives somewhere else, so point the tutorial link at this copy's tutorial page.
+    const tut = root.querySelector('#tutorialLink');
+    if (tut) tut.href = $('tutorialLink').href; // .href on the live link is already a full URL
     root.querySelector('title').textContent = `Week ${state.week} – Class ${state.classNo} | Lesson Plan`;
 
     const data = document.createElement('script');
