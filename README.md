@@ -194,7 +194,7 @@ Keyboard shortcuts in teach mode (these also work with most presentation clicker
 | **Save plan** | A `.json` file, for example `DES101-week1-class1.json` (`module-week1-class1.json` if the module code is blank) | Keep a copy of a plan, back it up or move it to another computer. Save each class to its own file. |
 | **Open plan** | Loads a saved `.json` file | Reopen a plan you saved earlier. It replaces the plan currently on screen. |
 | **Download HTML ▸ Editable page** | A full copy of the tool with this plan built in | Share a working, editable plan with a colleague. Each copy keeps its own saved state in the browser. |
-| **Download HTML ▸ Static plan (read-only)** | A plain HTML table with no scripts | Embed the plan in a website or VLE (for example Moodle or Blackboard). |
+| **Download HTML ▸ Static plan (read-only)** | A plain HTML table with no scripts | Embed the plan in a website or VLE. |
 | **Tutorial** | Opens [`tutorial.html`](tutorial.html) in a new tab | Watch the video walkthrough and read the step-by-step guide. |
 | **Print / PDF** | A clean printout with toolbars and buttons removed | Print a paper copy, or choose *Save as PDF* in the print dialog. |
 | **◐** | Switches between light and dark mode | Choose the theme you prefer. |
