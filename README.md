@@ -217,7 +217,7 @@ Activities are grouped into colour-coded **chunks**, which helps you structure a
 | **Close** | Violet | Recap (5), Summary (10), Next steps (5), Directed Learning (5) |
 | **Other** | Light grey | Custom activity (10), Guest speaker (30) |
 
-Activities don't come with resources. Choose them yourself from these built-in options: Figma, GitHub, GitHub Desktop, Graph paper, Miro, Mobile phone, Notes, OBS Studio, Pen & Paper, Quiz, Slides, SOL, Sticky notes, UX Lab, UX Lab computer, UX Lab webcams. Use **Other…** for anything else.
+Activities don't come with resources. Choose them yourself from these built-in options: Figma, GitHub, GitHub Desktop, Graph paper, Miro, Mobile phone, Notes, OBS Studio, Pen & Paper, Quiz, Slides, Sticky notes, UX Lab, UX Lab computer, UX Lab webcams, VLE. Use **Other…** for anything else.
 
 ---
 
@@ -268,3 +268,9 @@ The class length options (`#sessionLength`) and the warning times (`#optWarn`) a
 | Notifications don't appear | Allow notifications for the site in the browser's settings and check your OS "Do Not Disturb" or Focus mode. |
 | "That file does not look like a saved lesson plan" | Only `.json` files created with **Save plan** can be opened. |
 | My plan disappeared | It's stored in the browser you used. In a different browser or on another computer the app starts empty. Open it in the same browser as before, or load your saved `.json` with **Open plan**. |
+
+---
+
+## Licence
+
+[MIT](LICENSE) © 2026 Martin Reid. You are welcome to use, adapt and share it, as long as the copyright and licence notice stay with it.
